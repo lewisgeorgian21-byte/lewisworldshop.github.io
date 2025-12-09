@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>პროფილი • Lewis World Shop</title>
+
+    <link rel="icon" href="image/photo1.jpg" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .profile-box {
+            max-width: 750px;
+            margin: 140px auto 70px;
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 22px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(0,0,0,0.35);
+        }
+
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #2d3750;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-btn-big {
+            margin-top: 25px;
+            background: #ff5252;
+            padding: 12px 26px;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+        }
+        .logout-btn-big:hover {
+            background: #ff3131;
+        }
+
+        /* Items list */
+        #myItems {
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .my-item-card {
+            background: rgba(255,255,255,0.06);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .my-item-card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="glass-header">
+    <div class="header-container">
+
+        <div class="header-logo">
+            <img src="image/photo1.jpg" class="top-logo">
+            <span>Lewis World Shop</span>
+        </div>
+
+        <button class="burger">
+            <span></span><span></span>
+        </button>
+
+        <nav class="header-nav">
+            <a href="index.html">მთავარი</a>
+            <a href="index.html#buy">როგორ ვიყიდოთ?</a>
+            <a href="items.html">ნივთები</a>
+            <a href="sell.html">გაყიდვა</a>
+            <a href="index.html#contact">კონტაქტი</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <span id="userPanel">
+                👤 <span id="username" class="profile-link"></span>
+                <button id="logoutBtn" class="logout-btn">გამოსვლა</button>
+            </span>
+        </div>
+
+        <div class="lang-dropdown">
+            <button class="lang-btn">KA ▾</button>
+            <ul class="lang-list">
+                <li data-lang="ka">KA</li>
+                <li data-lang="en">EN</li>
+                <li data-lang="ru">RU</li>
+            </ul>
+        </div>
+
+    </div>
+</header>
+
+
+
+<!-- PROFILE BOX -->
+<div class="profile-box">
+
+    <div class="profile-avatar" id="profileAvatar">?</div>
+
+    <h2 id="profileName" style="margin-top:20px;">მომხმარებელი</h2>
+
+    <p><strong>სახელი:</strong> <span id="pFullname"></span></p>
+    <p><strong>Email:</strong> <span id="pEmail"></span></p>
+
+    <button class="logout-btn-big" id="logoutBig">გასვლა</button>
+</div>
+
+<!-- აქ! ზუსტად აქ უნდა ჩასვა შენი ნივთების სექცია -->
+<h2 style="text-align:center; margin-top:40px;">ჩემი ატვირთული ნივთები</h2>
+
+<div id="myItems" style="max-width:900px; margin:20px auto;"></div>
+
+
+<script src="script.js"></script>
+
+
+<!-- EDIT POPUP -->
+<div id="editModal" class="edit-modal">
+    <div class="edit-modal-content">
+        <h3>ნივთის რედაქტირება</h3>
+
+        <label>სახელი:</label>
+        <input type="text" id="editName">
+
+        <label>ფასი:</label>
+        <input type="number" id="editPrice">
+
+        <label>აღწერა:</label>
+        <textarea id="editDesc"></textarea>
+
+        <button id="saveEditBtn" class="btn">შენახვა</button>
+        <button id="cancelEditBtn" class="btn cancel">გაუქმება</button>
+    </div>
+</div>
+
+
+
+<script>
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if (!user) window.location.href = "login.html";
+
+    document.getElementById("profileAvatar").textContent = user.fullname.charAt(0).toUpperCase();
+    document.getElementById("pFullname").textContent = user.fullname;
+    document.getElementById("pEmail").textContent = user.email;
+    document.getElementById("profileName").textContent = user.fullname;
+
+    document.getElementById("logoutBig").addEventListener("click", () => {
+        localStorage.removeItem("currentUser");
+        window.location.href = "index.html";
+    });
+
+    // SHOW USER'S ITEMS
+    const allItems = JSON.parse(localStorage.getItem("shopItems")) || [];
+    const myItems = allItems.filter(item => item.owner === user.email);
+    const box = document.getElementById("myItems");
+
+    if (myItems.length === 0) {
+        box.innerHTML = "<p style='opacity:0.7;'>თქვენ ჯერ არაფერი არ გაქვთ ატვირთული.</p>";
+    } else {
+        myItems.forEach(i => {
+            box.innerHTML += `
+                <div class="my-item-card">
+                    <img src="${i.image}">
+                    <div>
+                        <b>${i.name}</b><br>
+                        ფასი: ${i.price} ₾<br>
+                    </div>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>

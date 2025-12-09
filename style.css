@@ -1,0 +1,1012 @@
+/* ============================ GLOBAL RESET & BASE =========================== */
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans Georgian", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #15192f 0%, #050712 40%, #02030a 100%);
+    color: #f5f7fa;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Smooth anchor offset for fixed header */
+.section,
+.hero,
+#buy,
+#build,
+#contact,
+#cottage-section {
+    scroll-margin-top: 90px;
+}
+
+/* ============================ TYPOGRAPHY =========================== */
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+    color: #f5f7ff;
+}
+
+/* Reusable text block (inner width) */
+.text-block {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.text-block p {
+    font-size: 17px;
+    color: #d2d7e5;
+    margin-bottom: 10px;
+}
+
+.text-block ul {
+    margin-top: 6px;
+    padding-left: 18px;
+}
+
+.text-block li {
+    margin-bottom: 6px;
+    color: #d8def0;
+}
+
+/* ============================ HEADER (GLASS PREMIUM) =========================== */
+.glass-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    padding: 12px 0;
+    background: linear-gradient(
+        135deg,
+        rgba(5, 7, 24, 0.85),
+        rgba(14, 19, 52, 0.85)
+    );
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+}
+
+.glass-header.scrolled {
+    padding: 8px 0;
+    background: rgba(4, 6, 20, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-logo {
+    height: 42px;
+    width: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.header-logo span {
+    position: relative;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    overflow: hidden;
+}
+
+/* Logo shine */
+.header-logo span::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.7),
+        transparent
+    );
+    animation: logo-shine 2.7s infinite;
+}
+
+@keyframes logo-shine {
+    0% { left: -120%; }
+    55% { left: 120%; }
+    100% { left: 120%; }
+}
+
+/* ============================ NAVIGATION (DESKTOP) =========================== */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.header-nav a {
+    position: relative;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #f2f4ff;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+
+/* Underline hover */
+.header-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4da3ff, #9b8cff);
+    transition: width 0.25s ease;
+}
+
+.header-nav a:hover {
+    color: #ffffff;
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* ============================ LANGUAGE DROPDOWN =========================== */
+.lang-dropdown {
+    position: relative;
+    margin-left: 20px;
+}
+
+.lang-btn {
+    padding: 7px 16px;
+    background: radial-gradient(circle at top left, #4da3ff, #243b92);
+    color: #ffffff;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lang-btn:hover {
+    transform: translateY(-1px);
+    background: radial-gradient(circle at bottom right, #6eb2ff, #2f47a8);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.lang-list {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    min-width: 120px;
+    background: rgba(12, 16, 44, 0.98);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    display: none;
+    z-index: 210;
+}
+
+.lang-list.show {
+    display: block;
+}
+
+.lang-list li {
+    list-style: none;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #e5e9ff;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-list li:hover {
+    background: linear-gradient(90deg, #324078, #161e3e);
+    color: #ffffff;
+}
+
+/* ============================ BURGER (MOBILE) =========================== */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    z-index: 220;
+}
+
+.burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 999px;
+    background: #ffffff;
+    transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+}
+
+.burger.is-open span:nth-child(1) {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.burger.is-open span:nth-child(2) {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ============================ HERO SECTION =========================== */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    background-image: url("image/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top, rgba(160, 200, 255, 0.18), transparent 55%),
+        linear-gradient(to bottom, rgba(1, 3, 15, 0.45), rgba(1, 3, 15, 0.55));
+}
+
+.hero .container {
+    position: relative;
+    text-align: left;
+}
+
+.hero h1 {
+    max-width: 650px;
+    font-size: 44px;
+    color: #ffffff;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    margin-top: 18px;
+    max-width: 520px;
+    font-size: 18px;
+    color: #e3e7ff;
+    opacity: 0.96;
+}
+
+/* ============================ GENERIC SECTIONS =========================== */
+.section {
+    padding: 80px 0;
+    background: radial-gradient(circle at top, #090b1e 0, #050712 40%, #02030a 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.section.light {
+    background: radial-gradient(circle at top, #0b0f26 0, #070918 40%, #050612 100%);
+}
+
+.section .container {
+    position: relative;
+}
+
+/* ============================ BUTTON =========================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    margin-top: 22px;
+    border-radius: 999px;
+    border: none;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: radial-gradient(circle at top left, #4da3ff, #243b92);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: radial-gradient(circle at bottom right, #6eb2ff, #2c48af);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================ CONTACT SECTION (CARD) =========================== */
+#contact {
+    padding: 80px 0;
+}
+
+.contact-box {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 30px 30px;
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(11, 16, 45, 0.9),
+        rgba(7, 10, 32, 0.96)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.contact-box h2 {
+    margin-bottom: 6px;
+}
+
+.contact-subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #9bb1ff;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 12px;
+}
+
+.contact-types {
+    font-size: 15px;
+    color: #ced5ff;
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    margin-top: 6px;
+}
+
+.contact-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #d5dbff;
+    margin-bottom: 10px;
+}
+
+.contact-line .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.whatsapp-note {
+    font-size: 15px;
+    color: #cfd6ff;
+}
+
+.phone-wrap {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.contact-line a {
+    color: #7fb4ff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.contact-line a:hover {
+    color: #b6ceff;
+    text-shadow: 0 0 10px rgba(126, 178, 255, 0.6);
+}
+
+/* ============================ FOOTER =========================== */
+footer {
+    background: #03040d;
+    color: #aeb5d8;
+    text-align: center;
+    padding: 22px 12px;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================ FLOATING WHATSAPP BUTTON =========================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    z-index: 250;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float img {
+    width: 34px;
+    height: 34px;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* ============================ OPTIONAL: COTTAGE IMAGE VIEWER =========================== */
+.cottage-card img {
+    cursor: pointer;
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cottage-card img:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+#img-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none; /* JS აერთებს display:flex-ს */
+    align-items: center;
+    justify-content: center;
+    z-index: 260;
+}
+
+#viewer-img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+}
+
+.close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 26px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* ============================ RESPONSIVE (TABLET & DOWN) =========================== */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+/* ============================ MOBILE (≤ 768px) — FIXED NO GLASS BURGER MENU ============================ */
+@media (max-width: 768px) {
+
+    body.nav-open {
+        overflow: hidden;
+    }
+
+    /* HEADER */
+    .glass-header {
+        padding: 10px 0;
+        background: rgba(4, 6, 20, 0.98);
+        backdrop-filter: none !important; /* ← no blur */
+    }
+
+    .header-container {
+        padding: 0 14px;
+        position: relative;
+    }
+
+    .top-logo {
+        height: 50px;
+        width: 50px;
+    }
+
+    .header-logo span {
+        font-size: 20px;
+    }
+
+    /* BURGER BUTTON */
+    .burger {
+        display: flex;
+        position: absolute;
+        top: 6px;
+        right: 12px;
+        z-index: 99999;
+    }
+
+    .burger span {
+        background: #ffffff;
+    }
+
+    /* ============================ FULLSCREEN MENU (NO GLASS) FIXED HEADER OVERLAY ============================ */
+    .header-nav {
+        position: fixed;
+        inset: 0 !important;       /* ← ფარავს მთელ ეკრანს */
+        top: 0 !important;         /* ← header ვერ გამოჩნდება */
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        padding: 120px 26px 40px;  /* 120px — რომ მენიუს ბმულები header-ს არ მიეჯაჭვოს */
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+
+        background: #050615 !important;   /* ← solid dark */
+        backdrop-filter: none !important; /* ← no blur */
+        box-shadow: none !important;
+
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 99998 !important; /* ← header-ზე მაღლა */
+    }
+
+    .header-nav.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .header-nav a {
+        font-size: 20px;
+        font-weight: 600;
+        padding: 0;
+        color: #ffffff !important;
+    }
+
+    .header-nav a::after {
+        display: none;
+    }
+
+    /* ============================ LANGUAGE DROPDOWN ============================ */
+    /* LANGUAGE INSIDE BURGER MENU */
+    .lang-dropdown {
+        position: fixed !important;
+        top: 22px !important;   /* ← ზევით აწევა */
+        right: 48px !important; /* ← ბურგერთან ზუსტად */
+        margin: 0 !important;
+        z-index: 100000 !important;
+    }
+
+    .lang-btn {
+        padding: 4px 10px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    /* HERO */
+    .hero {
+        padding-top: 110px;
+        align-items: flex-start;
+    }
+
+    .hero .container {
+        padding-top: 40px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+        max-width: 100%;
+    }
+
+    .hero p {
+        font-size: 14px;
+        margin-top: 10px;
+        max-width: 100%;
+    }
+
+    /* SECTIONS */
+    .section,
+    #contact {
+        padding: 44px 0;
+    }
+
+    .text-block {
+        max-width: 100%;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    /* BUTTON */
+    .btn {
+        font-size: 13px;
+        padding: 10px 18px;
+    }
+
+    /* CONTACT */
+    .contact-box {
+        max-width: 100%;
+        padding: 18px 16px 20px;
+        border-radius: 18px;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .contact-line {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .phone-wrap {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .phone-wrap a {
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* WHATSAPP BUTTON */
+    .whatsapp-float {
+        bottom: 18px;
+        right: 18px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .whatsapp-float img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* ANCHOR OFFSET */
+    .section,
+    .hero,
+    #buy,
+    #build,
+    #contact,
+    #cottage-section {
+        scroll-margin-top: 110px;
+    }
+}
+
+/* ============================ VERY SMALL MOBILE (≤ 480px) =========================== */
+@media (max-width: 480px) {
+
+    .header-logo span {
+        display: none; /* თუ გინდა ტექსტის ადგილი დაიზოგოს ყველაზე პატარა ეკრანზე */
+    }
+
+    .top-logo {
+        height: 46px;
+        width: 46px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+}
+
+/* ============================ DESKTOP TEXT-BLOCK LEFT ALIGN FIX =========================== */
+@media (min-width: 769px) {
+
+    .text-block {
+        max-width: 820px;     /* სექციის სიგანის ლამაზი შეზღუდვა */
+        margin-left: 95px;    /* მარცხენა ზღვარი — როგორც რეალური სააგენტოს საიტებზე */
+        margin-right: 0;
+        text-align: left;     /* ტექსტი მარცხნივ */
+    }
+
+    #contact .contact-box {
+        margin-left: 95px;    /* Contact ბლოკიც მარცხნივ დადგება */
+        margin-right: 0;
+    }
+}
+
+/* ============================ HEADER SPACING FIX (DESKTOP) =========================== */
+@media (min-width: 769px) {
+
+    /* Logo container moves slightly RIGHT */
+    .header-logo {
+        padding-left: 32px !important;  /* ← აქ შეგიძლია 25–50px არჩევით */
+    }
+
+    /* Language selector moves LEFT */
+    .lang-dropdown {
+        margin-right: 32px !important;  /* ← აქაც შეგიძლია 20–40px */
+    }
+
+    /* Makes the header feel balanced */
+    .header-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 26px;
+    margin-top: 30px;
+}
+
+.item-card {
+    background: #0d122b;
+    padding: 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.25s ease;
+    display: block;
+}
+
+.item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+}
+
+.item-card img,
+.item-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* ✔ სურათი მეტს აღარ გაიწელება */
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.item-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.item-price {
+    color: #b4c2ff;
+    margin-top: 4px;
+}
+
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 20px;
+}
+
+.login-btn, .register-btn {
+    padding: 8px 15px;
+    background: #0077ff;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+    background: #005fcc;
+}
+
+.logout-btn {
+    padding: 5px 10px;
+    background: #ff4d4d;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #cc0000;
+}
+
+
+
+
+/* ===========================
+   AUTH GLOBAL STYLE
+=========================== */
+.auth-container {
+    max-width: 430px;
+    margin: 80px auto;
+    background: rgba(0, 10, 30, 0.7);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(0, 150, 255, 0.4);
+}
+
+.auth-container h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.auth-container label {
+    color: #cde6ff;
+    display: block;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    box-shadow: inset 0 0 10px rgba(0,150,255,0.2);
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #0a78ff;
+    color: white;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-container button:hover {
+    background: #0c9aff;
+    box-shadow: 0 0 10px #0c9aff;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-link a {
+    color: #86c7ff;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    color: #ffffff;
+}
+
+#statusMsg {
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+.my-item-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.06);
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+.my-item-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.delete-item-btn {
+    margin-left: auto;
+    background: #ff4a4a;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-item-btn:hover {
+    background: #ff2a2a;
+}
+
+
+
+.edit-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.edit-modal-content {
+  background: #1a1a1a;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  color: white;
+}
+
+.edit-modal-content input,
+.edit-modal-content textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #111;
+  color: white;
+  border: 1px solid #444;
+}
+
+.cancel {
+  background: #555 !important;
+}

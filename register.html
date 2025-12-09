@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>რეგისტრაცია</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>რეგისტრაცია</h1>
+
+    <form id="registerForm">
+        <label>სახელი და გვარი:</label>
+        <input type="text" id="fullname" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>პაროლი:</label>
+        <input type="password" id="password" required>
+
+        <label>გაიმეორე პაროლი:</label>
+        <input type="password" id="password2" required>
+
+        <button type="submit">რეგისტრაცია</button>
+    </form>
+
+    <p class="auth-link">უკვე გაქვს ანგარიში? <a href="login.html">შესვლა</a></p>
+
+    <p id="statusMsg"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+    emailjs.init("HX0dZDw_Yio7EOc-B");
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

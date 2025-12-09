@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="image/photo1.jpg" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>ნივთები • Lewis World Shop</title>
+</head>
+
+<body>
+
+<!-- ===========================
+        HEADER
+=========================== -->
+<header class="glass-header">
+    <div class="header-container">
+
+        <div class="header-logo">
+            <img src="image/photo1.jpg" alt="Online Shop Logo" class="top-logo">
+            <span>𝕃𝕖𝕨𝕚𝕤 𝕎𝕠𝕣𝕝𝕕 𝕊𝕙𝕠𝕡</span>
+        </div>
+
+        <button class="burger" aria-label="მენიუ">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="header-nav">
+            <a href="index.html">მთავარი</a>
+            <a href="index.html#buy">როგორ ვიყიდოთ?</a>
+            <a href="items.html" class="active">ნივთები</a>
+            <a href="sell.html">გაყიდვა</a>
+            <a href="index.html#contact">კონტაქტი</a>
+        </nav>
+
+        
+                <div class="auth-buttons">
+            <a href="login.html" class="login-btn">შესვლა</a>
+            <a href="register.html" class="register-btn">რეგისტრაცია</a>
+
+            <span id="userPanel" style="display:none;">
+                👤 <span id="username" class="profile-link"></span>
+                <button id="logoutBtn" class="logout-btn">გამოსვლა</button>
+            </span>
+        </div>
+
+
+        <div class="lang-dropdown">
+            <button class="lang-btn">KA ▾</button>
+            <ul class="lang-list">
+                <li data-lang="ka">KA</li>
+                <li data-lang="en">EN</li>
+                <li data-lang="ru">RU</li>
+            </ul>
+        </div>
+
+    </div>
+</header>
+
+<!-- ===========================
+        HERO
+=========================== -->
+<section class="hero">
+    <div class="container">
+        <h1>ნივთების კატალოგი</h1>
+        <p>აქ შეგიძლიათ ნახოთ ყველა ხელმისაწვდომი ნივთი და შეიძინოთ.</p>
+    </div>
+</section>
+
+<!-- ===========================
+       ITEMS SECTION
+=========================== -->
+<section class="section light">
+    <div class="container">
+
+        <h2>გასაყიდი ნივთები</h2>
+
+        <div id="itemsContainer" class="items-grid"></div>
+
+    </div>
+</section>
+
+<!-- ===========================
+        FOOTER
+=========================== -->
+<footer>
+    © 2025 Lewis World Shop — ყველა უფლება დაცულია
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/995579151447" class="whatsapp-float" target="_blank">
+    <img src="image/whatsapp.png" alt="WhatsApp">
+</a>
+
+<!-- ===========================
+        JS – Dynamic Item Loader
+=========================== -->
+<script>
+    const items = JSON.parse(localStorage.getItem("shopItems")) || [];
+    const container = document.getElementById("itemsContainer");
+
+    if (items.length === 0) {
+        container.innerHTML = `
+            <p class="no-items-text">
+                ჯერჯერობით არცერთი ნივთი არ არის დამატებული.
+            </p>`;
+    }
+
+    items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        card.innerHTML = `
+            <img src="${item.image}" class="item-img" alt="Product Image">
+            <h3 class="item-title">${item.name}</h3>
+            <p class="item-price">ფასი: ${item.price} ₾</p>
+        `;
+
+        container.appendChild(card);
+    });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

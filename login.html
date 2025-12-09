@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>შესვლა</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>შესვლა</h1>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+
+        <label>Email:</label>
+        <input type="email" id="loginEmail" required>
+
+        <label>პაროლი:</label>
+        <input type="password" id="loginPassword" required>
+
+        <button type="submit">შესვლა</button>
+    </form>
+
+    <!-- LINKS -->
+    <p class="auth-link"><a href="register.html">რეგისტრაცია</a></p>
+    <p class="auth-link"><a href="reset.html">პაროლის აღდგენა</a></p>
+
+    <!-- STATUS MESSAGE (must match JS!) -->
+    <p id="statusMsg"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
